@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="env-bar">
+    <div class="env-bar" id="env-bar">
+        <div class="env-bar__left">
+            <span class="env-bar__brand">🦊 ApexClient</span>
+
+            <div class="env-bar__env-selector"
+                 th:if="${activeEnvironment != null}"
+                 hx-get="/api/v1/environments/active"
+                 hx-target="#modal-container"
+                 hx-swap="innerHTML"
+                 title="Manage Environments">
+                <span class="env-bar__env-color" th:style="'background:' + ${activeEnvironment.color}"></span>
+                <span class="env-bar__env-name" th:text="${activeEnvironment.name}">Local</span>
+                <span class="env-bar__env-count"
+                      th:text="${activeEnvironment.variableCount != null ? '(' + activeEnvironment.variableCount + ' vars)' : ''}"></span>
+            </div>
+
+            <span class="env-bar__no-env"
+                  th:if="${activeEnvironment == null}"
+                  hx-get="/api/v1/environments/active"
+                  hx-target="#modal-container"
+                  style="cursor:pointer">
+                No environment — click to create
+            </span>
+        </div>
+
+        <div class="env-bar__right">
+            <button class="btn btn--icon btn--sm" title="New Request (Ctrl+N)"
+                    onclick="ApexClient.emit('request:new')">＋</button>
+            <button class="btn btn--icon btn--sm" title="Toggle Theme (Ctrl+Shift+T)"
+                    onclick="ApexClient.keyboard.handle('toggleTheme')">🌓</button>
+            <button class="btn btn--icon btn--sm" title="Toggle Debug Console (Ctrl+`)"
+                    onclick="ApexClient.keyboard.handle('toggleDebug')">🔍</button>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

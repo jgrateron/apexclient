@@ -1,0 +1,273 @@
+/* ============================================================
+   ApexClient — Main Layout Styles
+   ============================================================ */
+
+.apex-body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================================
+   App Layout: Sidebar | Main Content (Request + Response)
+   ============================================================ */
+
+.app-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Top panel: Request Builder */
+.main-content__top {
+    flex: 1;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 200px;
+}
+
+/* Bottom panel: Response Viewer */
+.main-content__bottom {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 200px;
+}
+
+/* Resize handle between request and response */
+.main-content__resize-handle {
+    height: 4px;
+    background: var(--border-color);
+    cursor: row-resize;
+    transition: background var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.main-content__resize-handle:hover {
+    background: var(--color-accent);
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.mt-sm { margin-top: var(--space-sm); }
+.mb-sm { margin-bottom: var(--space-sm); }
+
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-muted { color: var(--color-text-muted); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-success { color: var(--color-success); }
+.text-error { color: var(--color-error); }
+.text-warning { color: var(--color-warning); }
+.text-mono { font-family: var(--font-mono); }
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hidden { display: none !important; }
+.invisible { visibility: hidden; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn:hover {
+    background: var(--color-bg-hover);
+}
+
+.btn--primary {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.btn--primary:hover {
+    background: var(--color-accent-hover);
+}
+
+.btn--danger {
+    color: var(--color-error);
+}
+
+.btn--danger:hover {
+    background: var(--color-error-muted);
+}
+
+.btn--sm {
+    padding: 2px var(--space-sm);
+    font-size: var(--font-size-xs);
+}
+
+.btn--icon {
+    padding: var(--space-xs);
+    line-height: 1;
+    border-radius: var(--border-radius-sm);
+}
+
+.btn--send {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-lg);
+}
+
+.btn--send:hover {
+    background: var(--color-accent-hover);
+}
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+
+.input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    transition: border-color var(--transition-fast);
+}
+
+.input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.input--mono {
+    font-family: var(--font-mono);
+}
+
+.input--sm {
+    font-size: var(--font-size-xs);
+    padding: 2px var(--space-xs);
+}
+
+/* ============================================================
+   Select
+   ============================================================ */
+
+.select {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.select:focus {
+    border-color: var(--color-accent);
+}
+
+/* ============================================================
+   Tabs
+   ============================================================ */
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tab:hover {
+    color: var(--color-text-primary);
+}
+
+.tab--active {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+/* ============================================================
+   Status Badge
+   ============================================================ */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 2px var(--space-sm);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+.status-badge--2xx { color: var(--color-success); background: var(--color-success-muted); }
+.status-badge--3xx { color: var(--color-info); background: var(--color-info-muted); }
+.status-badge--4xx { color: var(--color-warning); background: var(--color-warning-muted); }
+.status-badge--5xx { color: var(--color-error); background: var(--color-error-muted); }
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-text-muted);
+    gap: var(--space-md);
+    text-align: center;
+    padding: var(--space-2xl);
+}
+
+.empty-state__icon { font-size: 48px; opacity: 0.3; }
+.empty-state__title { font-size: var(--font-size-lg); font-weight: 600; }
+.empty-state__text { font-size: var(--font-size-sm); max-width: 320px; }

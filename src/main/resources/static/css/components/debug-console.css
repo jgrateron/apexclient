@@ -1,0 +1,112 @@
+/* ============================================================
+   ApexClient — Debug Console
+   ============================================================ */
+
+.debug-console {
+    border-top: 1px solid var(--border-color);
+    background: var(--color-bg-secondary);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.debug-console--collapsed {
+    height: 0 !important;
+    border-top: none;
+}
+
+.debug-console__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-xs) var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    cursor: row-resize;
+    user-select: none;
+}
+
+.debug-console__tabs {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.debug-console__tab {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    padding: 2px var(--space-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.debug-console__tab:hover {
+    color: var(--color-text-primary);
+}
+
+.debug-console__tab--active {
+    color: var(--color-accent);
+    background: var(--color-accent-muted);
+}
+
+.debug-console__actions {
+    display: flex;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+}
+
+.debug-console__body {
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: 1.6;
+}
+
+.debug-console__entry {
+    padding: 2px var(--space-md);
+    border-bottom: 1px solid var(--border-color-subtle);
+}
+
+.debug-console__entry--error { color: var(--color-error); }
+.debug-console__entry--warn  { color: var(--color-warning); }
+.debug-console__entry--info  { color: var(--color-info); }
+
+.debug-console__entry__time {
+    color: var(--color-text-muted);
+    margin-right: var(--space-sm);
+}
+
+/* Timing tab in debug console */
+.timing-summary {
+    padding: var(--space-md);
+}
+
+.timing-summary__total {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--space-md);
+}
+
+.timing-detail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.timing-detail__card {
+    background: var(--color-bg-tertiary);
+    border-radius: var(--border-radius);
+    padding: var(--space-md);
+}
+
+.timing-detail__card__label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+}
+
+.timing-detail__card__value {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}

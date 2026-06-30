@@ -1,0 +1,47 @@
+/* ============================================================
+   ApexClient — Light Theme
+   Clean, crisp, high-contrast for daytime use
+   ============================================================ */
+
+[data-theme="light"] {
+    --color-bg-primary:       #ffffff;
+    --color-bg-secondary:     #f5f6fa;
+    --color-bg-tertiary:      #ebedf5;
+    --color-bg-elevated:      #ffffff;
+    --color-bg-hover:         #eef0f8;
+    --color-bg-active:        #e2e4f0;
+
+    --color-text-primary:     #1a1c2e;
+    --color-text-secondary:   #5c6080;
+    --color-text-muted:       #9498b0;
+    --color-text-inverse:     #ffffff;
+
+    --color-accent:           #5c6cf0;
+    --color-accent-hover:     #4a5ae0;
+    --color-accent-muted:     rgba(92, 108, 240, 0.1);
+
+    --color-success:          #2ea86a;
+    --color-success-muted:    rgba(46, 168, 106, 0.1);
+    --color-warning:          #d48b20;
+    --color-warning-muted:    rgba(212, 139, 32, 0.1);
+    --color-error:            #d94444;
+    --color-error-muted:      rgba(217, 68, 68, 0.1);
+    --color-info:             #3b8fd4;
+    --color-info-muted:       rgba(59, 143, 212, 0.1);
+
+    --color-method-get:       #2ea86a;
+    --color-method-post:      #3b8fd4;
+    --color-method-put:       #d48b20;
+    --color-method-patch:     #d48b20;
+    --color-method-delete:    #d94444;
+    --color-method-head:      #5c6080;
+    --color-method-options:   #5c6080;
+    --color-method-graphql:   #c94d82;
+
+    --border-color:           #e2e4f0;
+    --border-color-subtle:    rgba(226, 228, 240, 0.6);
+
+    --shadow-sm:              0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md:              0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg:              0 8px 24px rgba(0, 0, 0, 0.12);
+}

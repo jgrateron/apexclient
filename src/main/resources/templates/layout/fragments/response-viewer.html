@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="response-viewer">
+<div class="response-viewer" id="response-viewer-inner">
+    <!-- Show empty state if no response -->
+    <th:block th:if="${lastResponse == null}">
+        <div class="empty-state">
+            <span class="empty-state__icon">📡</span>
+            <span class="empty-state__title">No Response Yet</span>
+            <span class="empty-state__text">Enter a URL above and click <strong>Send</strong> or press <strong>Ctrl+Enter</strong> to make your first request.</span>
+        </div>
+    </th:block>
+
+    <!-- Response data -->
+    <th:block th:if="${lastResponse != null}">
+        <!-- Status Bar -->
+        <div class="response-status">
+            <span class="response-status__code"
+                  th:classappend="'response-status__code--' + ${#numbers.formatDecimal(lastResponse.statusCode, 1, 'COMMA', 'POINT').charAt(0) + 'xx'}"
+                  th:text="${lastResponse.statusCode}">200</span>
+            <span class="text-sm text-secondary" th:text="${lastResponse.statusText}">OK</span>
+            <div class="response-status__meta">
+                <span th:text="${lastResponse.responseTimeMs + ' ms'}">120 ms</span>
+                <span th:text="${T(com.apexclient.request.util.FormatUtil).formatBytes(lastResponse.responseSizeBytes)}">1.2 KB</span>
+            </div>
+        </div>
+
+        <!-- Response Tabs -->
+        <div class="response-tabs">
+            <span class="tab tab--active" data-panel="panel-body-resp">Body</span>
+            <span class="tab" data-panel="panel-headers-resp">Headers</span>
+            <span class="tab" data-panel="panel-timing-resp">Timing</span>
+            <span class="tab" data-panel="panel-tests-resp">
+                Tests
+                <span class="tab__badge" th:if="${testResults != null}"
+                      th:text="${testResults.passed + '/' + testResults.total}"
+                      th:classappend="${testResults.failed > 0 ? 'tab__badge--fail' : 'tab__badge--pass'}">0/0</span>
+            </span>
+        </div>
+
+        <!-- Body Panel -->
+        <div class="response-panel response-panel--active" id="panel-body-resp">
+            <div class="response-body">
+                <pre><code th:text="${lastResponse.body}">Response body here</code></pre>
+            </div>
+        </div>
+
+        <!-- Headers Panel -->
+        <div class="response-panel" id="panel-headers-resp">
+            <div th:replace="~{layout/fragments/components/key-value-editor :: kv-editor-readonly('response-headers', 'Response Headers', ${lastResponse.headers})}"></div>
+        </div>
+
+        <!-- Timing Panel -->
+        <div class="response-panel" id="panel-timing-resp">
+            <div th:replace="~{layout/fragments/components/timing-breakdown :: timing-breakdown(${lastResponse.timing})}"></div>
+        </div>
+
+        <!-- Tests Panel -->
+        <div class="response-panel" id="panel-tests-resp">
+            <div class="test-results">
+                <th:block th:if="${testResults == null || testResults.results.isEmpty()}">
+                    <div class="empty-state" style="height:auto;padding:var(--space-xl)">
+                        <span class="empty-state__icon">🧪</span>
+                        <span class="empty-state__title">No Tests Run</span>
+                        <span class="empty-state__text">Add test scripts in the Tests tab of the request builder and run them.</span>
+                    </div>
+                </th:block>
+                <th:block th:each="result : ${testResults?.results}">
+                    <div class="test-result" th:classappend="${result.passed ? 'test-result--pass' : 'test-result--fail'}">
+                        <span class="test-result__icon" th:text="${result.passed ? '✅' : '❌'}"></span>
+                        <div>
+                            <div class="test-result__name" th:text="${result.testName}">Test name</div>
+                            <div class="test-result__detail" th:if="${!result.passed and result.errorMessage != null}" th:text="${result.errorMessage}">Error</div>
+                        </div>
+                        <span class="test-result__time" th:text="${result.durationMs + 'ms'}">2ms</span>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+    </th:block>
+</div>
+</th:block>
+</body>
+</html>

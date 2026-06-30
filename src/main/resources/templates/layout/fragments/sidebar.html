@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="sidebar-tree">
+    <th:block th:each="item : ${tree}">
+        <th:block th:replace="~{::tree-item(${item})}"></th:block>
+    </th:block>
+</th:block>
+
+<th:block th:fragment="sidebar">
+    <aside class="sidebar" id="sidebar">
+        <!-- Header -->
+        <div class="sidebar__header">
+            <span class="sidebar__header__title">Collections</span>
+            <button class="btn btn--icon btn--sm" title="New Collection"
+                    hx-post="/api/v1/workspaces/1/collections"
+                    hx-vals='{"name":"New Collection","isFolder":false}'
+                    hx-target="#sidebar-tree"
+                    hx-swap="innerHTML"
+                    hx-headers='{"HX-Request":"true"}'>
+                ＋
+            </button>
+        </div>
+
+        <!-- Filter -->
+        <div class="sidebar__filter">
+            <input type="text" class="input input--sm" placeholder="Filter collections...">
+        </div>
+
+        <!-- Tree -->
+        <div class="sidebar__tree" id="sidebar-tree"
+             hx-get="/api/v1/workspaces/1/collections"
+             hx-trigger="load"
+             hx-swap="innerHTML">
+            <div class="empty-state" style="height:100%">
+                <span class="empty-state__icon">📂</span>
+                <span class="empty-state__title">No Collections</span>
+                <span class="empty-state__text">Create a collection to start organizing your API requests.</span>
+            </div>
+        </div>
+    </aside>
+</th:block>
+
+<!-- Recursive tree item -->
+<th:block th:fragment="tree-item(item)">
+    <div class="tree-item"
+         th:data-id="${item.id}"
+         th:data-type="${item.type}"
+         th:data-isFolder="${item.isFolder}"
+         th:data-url="${item.url}"
+         th:data-depth="${item.depth}"
+         draggable="true"
+         th:classappend="${item.active ? 'tree-item--active' : ''}">
+
+        <!-- Toggle for folders -->
+        <span th:if="${item.isFolder}"
+              class="tree-item__toggle"
+              th:classappend="${item.expanded ? 'tree-item__toggle--expanded' : ''}">
+            ▶
+        </span>
+        <span th:unless="${item.isFolder}" class="tree-item__toggle" style="visibility:hidden">▶</span>
+
+        <!-- Icon -->
+        <span class="tree-item__icon" th:text="${item.isFolder ? '📁' : '📄'}"></span>
+
+        <!-- Method badge (requests only) -->
+        <span th:if="${!item.isFolder && item.method != null}"
+              class="tree-item__method"
+              th:attr="data-method=${item.method}"
+              th:text="${item.method}">GET</span>
+
+        <!-- Name -->
+        <span class="tree-item__name" th:text="${item.name}">Item</span>
+
+        <!-- Actions (visible on hover) -->
+        <span class="tree-item__actions">
+            <button class="btn btn--icon btn--sm" title="Duplicate">📋</button>
+            <button class="btn btn--icon btn--sm" title="Delete">🗑️</button>
+        </span>
+    </div>
+
+    <!-- Children (rendered recursively for folders) -->
+    <th:block th:if="${item.children != null and !item.children.isEmpty()}">
+        <div class="tree-children" th:classappend="${!item.expanded ? 'hidden' : ''}">
+            <th:block th:each="child : ${item.children}">
+                <th:block th:replace="~{::tree-item(${child})}"></th:block>
+            </th:block>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

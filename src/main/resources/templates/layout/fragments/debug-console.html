@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="debug-console">
+<div class="debug-console debug-console--collapsed" id="debug-console" style="height:0">
+    <!-- Resize handle / Header -->
+    <div class="debug-console__header">
+        <div class="debug-console__tabs">
+            <span class="debug-console__tab debug-console__tab--active" data-panel="console">Console</span>
+            <span class="debug-console__tab" data-panel="network">Network</span>
+            <span class="debug-console__tab" data-panel="timing">Timing</span>
+            <span class="debug-console__tab" data-panel="tls">TLS</span>
+        </div>
+        <div class="debug-console__actions">
+            <button class="btn btn--icon btn--sm" title="Clear" onclick="document.querySelector('.debug-console__body').innerHTML=''">🗑️</button>
+            <button class="btn btn--icon btn--sm" title="Collapse" onclick="ApexClient.debugConsole.toggle()">▼</button>
+        </div>
+    </div>
+
+    <!-- Console Panel -->
+    <div class="debug-console__body debug-console__panel" data-debug-panel="console" style="height:calc(100% - 29px)">
+        <div class="debug-console__entry debug-console__entry--info">
+            <span class="debug-console__entry__time">--:--:--</span>
+            Debug console ready. Requests and responses will be logged here.
+        </div>
+    </div>
+
+    <!-- Network Panel -->
+    <div class="debug-console__body debug-console__panel" data-debug-panel="network" style="display:none;height:calc(100% - 29px)">
+        <div class="debug-console__entry debug-console__entry--info">
+            <span class="debug-console__entry__time">--:--:--</span>
+            Network traffic will appear here. Click Timing tab for waterfall chart.
+        </div>
+    </div>
+
+    <!-- Timing Panel -->
+    <div class="debug-console__body debug-console__panel" data-debug-panel="timing" style="display:none;height:calc(100% - 29px);overflow-y:auto">
+        <div class="timing-summary">
+            <p class="text-muted text-sm">Timing waterfall will render here after a request is sent.</p>
+        </div>
+    </div>
+
+    <!-- TLS Panel -->
+    <div class="debug-console__body debug-console__panel" data-debug-panel="tls" style="display:none;height:calc(100% - 29px)">
+        <div class="debug-console__entry debug-console__entry--info">
+            <span class="debug-console__entry__time">--:--:--</span>
+            TLS handshake information will appear here for HTTPS requests.
+        </div>
+    </div>
+</div>
+</th:block>
+</body>
+</html>

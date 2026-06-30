@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="body-editor">
+<div class="body-editor">
+    <div class="body-editor__type-select">
+        <select class="select">
+            <option value="NONE">None</option>
+            <option value="JSON">JSON</option>
+            <option value="FORM_DATA">Form Data</option>
+            <option value="X_WWW_FORM_URLENCODED">x-www-form-urlencoded</option>
+            <option value="RAW">Raw</option>
+            <option value="BINARY">Binary</option>
+            <option value="GRAPHQL_QUERY">GraphQL</option>
+        </select>
+    </div>
+
+    <!-- JSON / Raw / GraphQL editor -->
+    <div class="body-editor__panel" id="body-panel-json" style="display:block">
+        <textarea class="body-editor__textarea"
+                  placeholder='{"key": "value"}'
+                  spellcheck="false"
+                  th:text="${currentRequest?.bodyContent}"></textarea>
+    </div>
+
+    <div class="body-editor__panel" id="body-panel-raw" style="display:none">
+        <textarea class="body-editor__textarea"
+                  placeholder="Raw body content..."
+                  spellcheck="false"></textarea>
+    </div>
+
+    <div class="body-editor__panel" id="body-panel-graphql_query" style="display:none">
+        <div class="gql-editor">
+            <textarea class="body-editor__textarea gql-editor__query"
+                      placeholder="query { &#10;  users { id, name, email }&#10;}"
+                      spellcheck="false"></textarea>
+            <textarea class="body-editor__textarea gql-editor__variables"
+                      placeholder='{"limit": 10}'
+                      spellcheck="false"></textarea>
+        </div>
+    </div>
+
+    <div class="body-editor__panel" id="body-panel-form_data" style="display:none">
+        <div th:replace="~{layout/fragments/components/key-value-editor :: kv-editor('form-data-editor', 'Form Fields')}"></div>
+    </div>
+
+    <div class="body-editor__panel" id="body-panel-x_www_form_urlencoded" style="display:none">
+        <div th:replace="~{layout/fragments/components/key-value-editor :: kv-editor('urlencoded-editor', 'URL-Encoded Fields')}"></div>
+    </div>
+
+    <div class="body-editor__panel" id="body-panel-binary" style="display:none">
+        <div style="padding:var(--space-md)">
+            <input type="file" class="input" style="border:1px dashed var(--border-color);padding:var(--space-lg);text-align:center">
+        </div>
+    </div>
+</div>
+</th:block>
+</body>
+</html>

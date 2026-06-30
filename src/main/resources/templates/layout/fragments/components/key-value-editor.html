@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Editable Key-Value Editor -->
+<th:block th:fragment="kv-editor(id, label)">
+<div class="kv-editor" th:id="${id}">
+    <div class="flex justify-between mb-sm" style="align-items:center">
+        <span class="text-sm text-secondary" th:text="${label}">Key-Value Pairs</span>
+        <button class="btn btn--sm kv-editor__add-btn" type="button">＋ Add</button>
+    </div>
+    <div class="kv-editor__rows">
+        <!-- Initial empty row -->
+        <div class="kv-row">
+            <input type="checkbox" class="kv-row__checkbox" checked title="Enable/Disable">
+            <input type="text" class="input input--sm" placeholder="Key" style="flex:1">
+            <input type="text" class="input input--sm" placeholder="Value" style="flex:2">
+            <span class="kv-row__remove" title="Remove">✕</span>
+        </div>
+    </div>
+</div>
+</th:block>
+
+<!-- Read-only Key-Value Display -->
+<th:block th:fragment="kv-editor-readonly(id, label, pairs)">
+<div th:id="${id}" style="padding:0">
+    <table class="headers-table">
+        <tbody>
+            <tr th:each="pair : ${pairs}">
+                <td th:text="${pair.key}">Content-Type</td>
+                <td th:text="${pair.value}">application/json</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* ============================================================
+   ApexClient — Environment Bar
+   ============================================================ */
+
+.env-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--env-bar-height);
+    padding: 0 var(--space-md);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.env-bar__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.env-bar__brand {
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    user-select: none;
+    letter-spacing: -0.3px;
+}
+
+.env-bar__env-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    padding: 2px var(--space-sm);
+    border-radius: var(--border-radius);
+    transition: background var(--transition-fast);
+}
+
+.env-bar__env-selector:hover {
+    background: var(--color-bg-hover);
+}
+
+.env-bar__env-color {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.env-bar__env-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.env-bar__env-count {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-left: 2px;
+}
+
+.env-bar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.env-bar__no-env {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Environment variable editor */
+.env-var-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.env-var-table th {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.env-var-table td {
+    padding: var(--space-xs) var(--space-md);
+    border-bottom: 1px solid var(--border-color-subtle);
+}
+
+.env-var-table input {
+    width: 100%;
+}
+
+.env-var-table .input--secret {
+    -webkit-text-security: disc;
+}
+
+.env-var-table__actions {
+    display: flex;
+    gap: var(--space-xs);
+}

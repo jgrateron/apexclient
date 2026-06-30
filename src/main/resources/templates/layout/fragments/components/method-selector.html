@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="method-selector">
+    <select class="select"
+            style="font-family:var(--font-mono);font-weight:700;font-size:var(--font-size-xs);min-width:95px">
+        <option value="GET" style="color:var(--color-method-get)">GET</option>
+        <option value="POST" style="color:var(--color-method-post)">POST</option>
+        <option value="PUT" style="color:var(--color-method-put)">PUT</option>
+        <option value="PATCH" style="color:var(--color-method-patch)">PATCH</option>
+        <option value="DELETE" style="color:var(--color-method-delete)">DELETE</option>
+        <option value="HEAD" style="color:var(--color-method-head)">HEAD</option>
+        <option value="OPTIONS" style="color:var(--color-method-options)">OPTIONS</option>
+        <option value="GRAPHQL" style="color:var(--color-method-graphql)">GRAPHQL</option>
+    </select>
+</th:block>
+</body>
+</html>

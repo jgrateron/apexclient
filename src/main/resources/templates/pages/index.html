@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+                xmlns:hx="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexClient</title>
+    <link rel="stylesheet" th:href="@{/css/reset.css}">
+    <link rel="stylesheet" th:href="@{/css/theme-dark.css}">
+    <link rel="stylesheet" th:href="@{/css/theme-light.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/components/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/request-builder.css}">
+    <link rel="stylesheet" th:href="@{/css/components/response-viewer.css}">
+    <link rel="stylesheet" th:href="@{/css/components/environment-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/modal.css}">
+    <link rel="stylesheet" th:href="@{/css/components/debug-console.css}">
+    <link rel="stylesheet" th:href="@{/css/components/toast.css}">
+    <script th:src="@{/js/htmx/htmx.min.js}"></script>
+    <script th:src="@{/js/toast.js}" defer></script>
+    <script th:src="@{/js/utils.js}" defer></script>
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body class="apex-body">
+    <!-- Environment Bar -->
+    <div th:replace="~{layout/fragments/environment-bar :: env-bar}"></div>
+
+    <!-- Main Layout: Sidebar + Content -->
+    <div class="app-layout">
+        <!-- LEFT: Collections Sidebar -->
+        <aside th:replace="~{layout/fragments/sidebar :: sidebar}"></aside>
+
+        <!-- CENTER + RIGHT: Request Builder + Response Viewer -->
+        <main class="main-content" id="main-content">
+            <!-- Request Builder -->
+            <div class="main-content__top" id="request-builder"
+                 th:replace="~{layout/fragments/request-builder :: request-builder}"></div>
+
+            <!-- Resize Handle -->
+            <div class="main-content__resize-handle" id="main-resize-handle"></div>
+
+            <!-- Response Viewer -->
+            <div class="main-content__bottom" id="response-viewer"
+                 th:replace="~{layout/fragments/response-viewer :: response-viewer}"></div>
+        </main>
+    </div>
+
+    <!-- Debug Console (collapsed by default) -->
+    <div th:replace="~{layout/fragments/debug-console :: debug-console}"></div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JS Modules -->
+    <script th:src="@{/js/keyboard.js}" defer></script>
+    <script th:src="@{/js/collections.js}" defer></script>
+    <script th:src="@{/js/request-builder.js}" defer></script>
+    <script th:src="@{/js/response-viewer.js}" defer></script>
+    <script th:src="@{/js/environment.js}" defer></script>
+    <script th:src="@{/js/test-scripts.js}" defer></script>
+    <script th:src="@{/js/codegen.js}" defer></script>
+    <script th:src="@{/js/debug-console.js}" defer></script>
+</body>
+</html>

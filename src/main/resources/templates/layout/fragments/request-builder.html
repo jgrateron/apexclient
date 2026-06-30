@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="request-builder">
+<div class="request-builder" id="request-builder-inner">
+    <!-- URL Bar -->
+    <div class="url-bar">
+        <div class="url-bar__method">
+            <select class="select" th:replace="~{layout/fragments/components/method-selector :: method-selector}"></select>
+        </div>
+        <div class="url-bar__url">
+            <input type="text"
+                   class="input input--mono"
+                   placeholder="Enter request URL or paste cURL — {{variables}} supported"
+                   th:value="${currentRequest?.url}"
+                   autocomplete="off"
+                   spellcheck="false">
+        </div>
+        <div class="url-bar__actions">
+            <button class="btn btn--primary btn--sm btn--save" title="Save (Ctrl+S)">💾 Save</button>
+            <button class="btn btn--send" title="Send (Ctrl+Enter)">▶ Send</button>
+            <button class="btn btn--sm" title="Generate Code (Ctrl+G)" onclick="ApexClient.emit('codegen:open')">📟 Code</button>
+        </div>
+    </div>
+
+    <!-- Request Tabs -->
+    <div class="request-tabs">
+        <span class="tab tab--active" data-panel="panel-params">Params</span>
+        <span class="tab" data-panel="panel-headers">Headers</span>
+        <span class="tab" data-panel="panel-body">Body</span>
+        <span class="tab" data-panel="panel-auth">Auth</span>
+        <span class="tab" data-panel="panel-tests">Tests</span>
+        <span class="tab" data-panel="panel-settings">Settings</span>
+    </div>
+
+    <!-- Params Panel -->
+    <div class="request-panel request-panel--active" id="panel-params">
+        <div th:replace="~{layout/fragments/components/key-value-editor :: kv-editor('query-params', 'Query Parameters')}"></div>
+    </div>
+
+    <!-- Headers Panel -->
+    <div class="request-panel" id="panel-headers">
+        <div th:replace="~{layout/fragments/components/key-value-editor :: kv-editor('headers', 'Headers')}"></div>
+    </div>
+
+    <!-- Body Panel -->
+    <div class="request-panel" id="panel-body">
+        <div th:replace="~{layout/fragments/components/body-editor :: body-editor}"></div>
+    </div>
+
+    <!-- Auth Panel -->
+    <div class="request-panel" id="panel-auth">
+        <div style="padding:var(--space-md)">
+            <div class="flex gap-md mb-sm" style="align-items:center">
+                <label style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">Authorization Type:</label>
+                <select class="select">
+                    <option value="NONE">No Auth</option>
+                    <option value="BASIC">Basic Auth</option>
+                    <option value="BEARER">Bearer Token</option>
+                    <option value="OAUTH2">OAuth 2.0</option>
+                    <option value="API_KEY">API Key</option>
+                </select>
+            </div>
+            <div id="auth-fields" style="margin-top:var(--space-md)">
+                <p class="text-muted text-sm">Select an authentication type to configure.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tests Panel -->
+    <div class="request-panel" id="panel-tests">
+        <div style="padding:var(--space-md);display:flex;gap:var(--space-md);height:100%">
+            <!-- Script Editor -->
+            <div style="flex:2;display:flex;flex-direction:column">
+                <div class="flex justify-between mb-sm" style="align-items:center">
+                    <span class="text-sm text-secondary">Test Script (JavaScript)</span>
+                    <button class="btn btn--primary btn--sm test-run-btn">▶ Run Tests</button>
+                </div>
+                <textarea class="body-editor__textarea test-script-editor"
+                          style="flex:1"
+                          placeholder="// Write test assertions here&#10;assert.status == 200;&#10;assert.responseTimeLessThan(500);&#10;assert.bodyContains(&quot;success&quot;);"
+                          spellcheck="false"
+                          th:text="${currentRequest?.testScript}"></textarea>
+            </div>
+            <!-- Snippet Palette -->
+            <div style="flex:1;overflow-y:auto">
+                <span class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.5px">Snippets</span>
+                <div class="snippet-palette" style="margin-top:var(--space-sm)"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="request-panel" id="panel-settings">
+        <div style="padding:var(--space-md);max-width:400px">
+            <div class="flex gap-md mb-sm" style="align-items:center">
+                <label style="font-size:var(--font-size-sm);width:140px">Timeout (ms):</label>
+                <input type="number" class="input input--sm" value="30000" style="width:120px">
+            </div>
+            <div class="flex gap-md mb-sm" style="align-items:center">
+                <label style="font-size:var(--font-size-sm);width:140px">Follow Redirects:</label>
+                <input type="checkbox" checked style="accent-color:var(--color-accent)">
+            </div>
+            <div class="flex gap-md mb-sm" style="align-items:center">
+                <label style="font-size:var(--font-size-sm);width:140px">Verify SSL:</label>
+                <input type="checkbox" checked style="accent-color:var(--color-accent)">
+            </div>
+            <div class="flex gap-md mb-sm" style="align-items:center">
+                <label style="font-size:var(--font-size-sm);width:140px">Encode URL:</label>
+                <input type="checkbox" checked style="accent-color:var(--color-accent)">
+            </div>
+        </div>
+    </div>
+</div>
+</th:block>
+</body>
+</html>
